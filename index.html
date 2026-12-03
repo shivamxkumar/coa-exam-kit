@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COA Exam Survival Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly senior handing you the night-before cheat sheet, a bit cheeky
+   IDEA: a printed circuit board; every page is a chip you plug into
+   PICTURE: animated CPU die with signal pulses running along copper traces
+   COLOUR and TYPE: PCB green field, copper traces, silkscreen white, red heart accent; Chakra Petch + Inter
+   LAYOUT: sticky chip-nav, full-width bands, cards in wrapping grids, stacks on phones */
+:root{color-scheme:dark;--bg:#07291f;--bg2:#0b3a2c;--card:#0f4434;--line:#1d6b51;--cu:#e0a458;--cu2:#ffcf8a;--ink:#f2f5ef;--mut:#a9c4b7;--red:#ff3b5c;--ok:#7ff0b0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;
+background-image:radial-gradient(circle at 1px 1px,#ffffff0d 1px,transparent 0);background-size:22px 22px}
+h1,h2,h3,.brand,.chip{font-family:"Chakra Petch",Inter,sans-serif}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:.2em 0;text-wrap:balance}
+h2{font-size:clamp(26px,3.6vw,38px);line-height:1.1;margin:0 0 .4em}
+h3{font-size:20px;margin:0 0 .3em;color:var(--cu2)}
+a{color:var(--cu2)}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1300px;margin:auto}
+nav{position:sticky;top:0;z-index:20;background:#06231acc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:8px;align-items:center;padding:10px max(4vw,12px);overflow-x:auto;max-width:1300px;margin:auto}
+.brand{font-weight:700;color:var(--cu2);margin-right:8px;white-space:nowrap}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--bg2);color:var(--ink);padding:9px 14px;border-radius:10px;cursor:pointer;font-size:15px;min-height:44px;text-decoration:none;display:flex;align-items:center;transition:.25s}
+.chip:hover{border-color:var(--cu);transform:translateY(-2px)}
+.chip.on{background:var(--cu);color:#1b120a;border-color:var(--cu);box-shadow:0 0 18px #e0a45888}
+button{font:inherit}
+.btn{border:0;background:var(--cu);color:#1b120a;font-weight:800;padding:11px 18px;border-radius:12px;cursor:pointer;min-height:44px;transition:.2s}
+.btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 8px 24px #e0a45855}
+.btn.g{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible,.chip:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--cu2);outline-offset:2px}
+.page{display:none}.page.on{display:block;animation:pg .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes pg{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;position:relative;transition:.3s;animation:pop .5s backwards}
+.card:hover{border-color:var(--cu);transform:translateY(-4px);box-shadow:0 14px 30px #0006}
+@keyframes pop{from{opacity:0;transform:scale(.95) translateY(14px)}}
+.mut{color:var(--mut)}
+.tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:#e0a45826;color:var(--cu2);margin:0 6px 6px 0;font-weight:600}
+.tag.r{background:#ff3b5c26;color:#ff8da0}
+ul{padding-left:20px;margin:.4em 0}li{margin:.2em 0}
+.tip{background:#ff3b5c18;border-left:3px solid var(--red);padding:8px 12px;border-radius:8px;margin-top:10px;font-size:15px}
+.f{font-family:"Chakra Petch",monospace;background:#00000033;padding:2px 7px;border-radius:6px;color:var(--ok);white-space:nowrap}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.cpu{width:100%;aspect-ratio:1;max-height:440px}
+.trace{stroke:var(--cu);stroke-width:3;fill:none;opacity:.55}
+.pulse{stroke:var(--cu2);stroke-width:4;fill:none;stroke-dasharray:14 220;animation:flow 2.6s linear infinite;filter:drop-shadow(0 0 4px #ffcf8a)}
+@keyframes flow{to{stroke-dashoffset:-234}}
+.die{animation:hum 3s ease-in-out infinite}
+@keyframes hum{50%{filter:drop-shadow(0 0 22px #e0a458aa)}}
+.count{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.count div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-align:center;min-width:76px}
+.count b{display:block;font:700 28px "Chakra Petch";color:var(--cu2)}
+/* meme */
+.meme{max-width:520px;margin:28px auto 0;background:#fff;color:#111;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px #0008;transform:rotate(-1.2deg);transition:.3s}
+.meme:hover{transform:rotate(0) scale(1.02)}
+.meme .top,.meme .bot{font:800 clamp(17px,2.6vw,22px)/1.2 Impact,"Arial Black",sans-serif;text-transform:uppercase;text-align:center;padding:12px;letter-spacing:.5px}
+.meme .pic{display:grid;grid-template-columns:1fr 1fr;background:#f3e9d7}
+.meme .pic div{font-size:clamp(54px,10vw,82px);text-align:center;padding:14px 6px;line-height:1}
+.meme .pic small{display:block;font:700 13px Inter;margin-top:6px;color:#333}
+.meme .pic div+div{border-left:3px solid #111}
+.meme .foot{display:flex;justify-content:space-between;align-items:center;background:#111;color:#eee;padding:6px 12px;font-size:13px}
+.meme .foot button{background:#ff3b5c;color:#fff;border:0;border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:700;min-height:36px}
+/* questions */
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden;transition:.3s}
+details[open]{border-color:var(--cu)}
+summary{cursor:pointer;padding:14px 16px;list-style:none;display:flex;gap:10px;align-items:flex-start}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font:700 20px "Chakra Petch";color:var(--cu);flex:none;width:18px;transition:.3s}
+details[open] summary::before{transform:rotate(45deg)}
+details .ans{padding:0 16px 14px 44px;color:var(--mut);animation:pg .4s}
+.stars{color:var(--red);flex:none;margin-left:auto;font-size:14px;white-space:nowrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+input[type=text],input[type=number],input[type=url]{font-size:16px;background:var(--bg2);border:1.5px solid var(--line);color:var(--ink);padding:11px 14px;border-radius:12px;min-height:44px;width:100%}
+/* paper */
+.paper{background:#fbf7ee;color:#1a1a1a;border-radius:6px;padding:clamp(18px,4vw,44px);box-shadow:0 20px 50px #0009;font-family:Georgia,serif;max-width:860px;margin:auto;position:relative}
+.paper h2{font-family:Georgia,serif;text-align:center;font-size:clamp(20px,3vw,26px);margin:0}
+.paper .meta{display:flex;justify-content:space-between;flex-wrap:wrap;border-top:2px solid #111;border-bottom:2px solid #111;padding:6px 0;margin:12px 0;font-size:15px;gap:8px}
+.paper h4{margin:20px 0 6px;font-family:Inter;font-size:15px;background:#111;color:#fff;padding:5px 10px;display:inline-block;border-radius:4px}
+.paper ol{padding-left:24px}.paper li{margin:8px 0}
+.paper .mk{float:right;font-weight:700;margin-left:10px;font-family:Inter;font-size:14px}
+.paper .hint{display:none;font-family:Inter;font-size:14px;color:#0d6b4a;background:#e3f5ec;padding:6px 10px;border-radius:6px;margin-top:4px}
+.paper.show .hint{display:block}
+.stamp{position:absolute;top:18px;right:18px;border:3px solid #c8102e;color:#c8102e;font:800 14px Inter;padding:4px 8px;transform:rotate(8deg);border-radius:6px;opacity:.8}
+/* videos */
+.vid{display:flex;flex-direction:column;gap:10px}
+.thumb{height:110px;border-radius:12px;background:linear-gradient(135deg,#1d6b51,#07291f);display:grid;place-items:center;position:relative;overflow:hidden}
+.thumb span{font:700 18px "Chakra Petch";text-align:center;padding:0 10px;z-index:1}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#ffffff22,transparent);transform:translateX(-100%);animation:shine 3s infinite}
+@keyframes shine{to{transform:translateX(100%)}}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.links a{flex:1 1 130px;text-align:center;padding:10px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;min-height:44px;display:flex;align-items:center;justify-content:center;transition:.2s}
+.yt{background:#ff0033;color:#fff!important}.gfg{background:#2f8d46;color:#fff!important}
+.links a:hover{transform:scale(1.05)}
+/* music */
+.player{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.vinyl{width:min(260px,70vw);aspect-ratio:1;border-radius:50%;margin:10px auto;background:repeating-radial-gradient(#111 0 3px,#1c1c1c 3px 5px);display:grid;place-items:center;box-shadow:0 14px 40px #000a}
+.vinyl i{width:34%;aspect-ratio:1;border-radius:50%;background:var(--red);display:grid;place-items:center;font:700 13px "Chakra Petch";color:#fff;font-style:normal;text-align:center}
+.vinyl.spin{animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bars{display:flex;gap:4px;align-items:flex-end;height:40px;justify-content:center;margin:8px 0}
+.bars span{width:7px;background:var(--cu);border-radius:3px;height:6px;transition:height .15s}
+.timer{font:700 clamp(48px,9vw,80px) "Chakra Petch";text-align:center;color:var(--cu2)}
+.sp{background:#1db954;color:#000!important;font-weight:800}
+/* popup */
+.ov{position:fixed;inset:0;background:#000b;display:grid;place-items:center;z-index:50;padding:16px;animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+.modal{background:linear-gradient(160deg,#0f4434,#07291f);border:2px solid var(--cu);border-radius:22px;padding:30px 26px;text-align:center;max-width:420px;animation:boing .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes boing{from{transform:scale(.3) rotate(-8deg);opacity:0}}
+.heart{width:78px;height:78px;margin:0 auto 6px;animation:beat 1s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
+.gh{display:inline-flex;align-items:center;gap:8px;background:#f2f5ef;color:#111!important;text-decoration:none;font-weight:800;padding:10px 18px;border-radius:99px;min-height:44px;transition:.25s;box-shadow:0 0 0 0 #ff3b5c88;animation:ring 2s infinite}
+.gh:hover{transform:translateY(-2px) scale(1.04);background:#fff}
+.gh svg{width:20px;height:20px}
+.gh.pf{background:var(--cu);animation-delay:1s}
+@keyframes ring{70%{box-shadow:0 0 0 12px #ff3b5c00}}
+.ghfab{position:fixed;right:16px;bottom:16px;z-index:30;padding:10px 16px}
+@media(max-width:600px){.ghfab span{display:none}.ghfab{padding:12px}}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#fff;color:#111;padding:12px 20px;border-radius:99px;font-weight:700;z-index:40;display:flex;gap:8px;align-items:center;box-shadow:0 10px 30px #0008;animation:tin 2.4s forwards;white-space:nowrap}
+@keyframes tin{0%{opacity:0;transform:translate(-50%,40px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,40px)}}
+.fh{position:fixed;pointer-events:none;z-index:60;animation:float 2s ease-out forwards;font-size:22px;color:var(--red)}
+@keyframes float{to{transform:translateY(-140px) scale(1.6);opacity:0}}
+footer{text-align:center;padding:30px 16px 90px;color:var(--mut);border-top:1px solid var(--line);margin-top:30px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px;align-items:center}
+.out{font:700 18px "Chakra Petch";color:var(--ok);overflow-wrap:anywhere}
+@media(max-width:760px){.hero,.player,.calc{grid-template-columns:1fr}.cpu{max-height:300px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="in" id="nav">
+ <span class="brand">COA⚡Kit</span>
+ <a class="chip" href="#home">Home</a>
+ <a class="chip" href="#notes">Summary notes</a>
+ <a class="chip" href="#questions">Important Qs</a>
+ <a class="chip" href="#papers">Predicted papers</a>
+ <a class="chip" href="#videos">Videos + GfG</a>
+ <a class="chip" href="#music">Study with music</a>
+</div></nav>
+
+<!-- HOME -->
+<section class="page" id="p-home"><div class="band">
+ <div class="hero">
+  <div>
+   <span class="tag r">End-sem tomorrow · CS301</span>
+   <h1>Computer Architecture & Organization: one night, all four units.</h1>
+   <p class="mut">Short notes from your slides, the questions most likely to come, two 50-mark predicted papers, the best videos, and music to keep you going. Plug into any chip below.</p>
+   <div class="count" id="cd"></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <a class="btn" href="#notes" style="text-decoration:none">Start revising →</a>
+    <a class="btn g" href="#papers" style="text-decoration:none">Try a predicted paper</a>
+   </div>
+   <p class="mut" style="font-size:15px;margin-top:16px">Made by Shivam Yadav · <a href="https://shivamyadav.in" target="_blank" rel="noopener">shivamyadav.in</a> · <a href="https://github.com/shivamxkumar" target="_blank" rel="noopener">github.com/shivamxkumar</a></p>
+  </div>
+  <svg class="cpu" viewBox="0 0 400 400" aria-label="Animated CPU chip">
+   <g id="tr"></g>
+   <g class="die">
+    <rect x="120" y="120" width="160" height="160" rx="14" fill="#0a1f18" stroke="#e0a458" stroke-width="3"/>
+    <rect x="140" y="140" width="120" height="120" rx="8" fill="#13392c"/>
+    <rect x="150" y="150" width="100" height="100" rx="6" fill="none" stroke="#ffcf8a55"/>
+    <text x="200" y="196" text-anchor="middle" font-family="Chakra Petch" font-size="26" font-weight="700" fill="#ffcf8a">CS301</text>
+    <text x="200" y="222" text-anchor="middle" font-family="Inter" font-size="12" fill="#a9c4b7">END-SEM · 50 M</text>
+   </g>
+  </svg>
+ </div>
+ <h2 style="margin-top:34px">What's on the board</h2>
+ <div class="grid" id="units"></div>
+ <div class="meme" data-meme></div>
+</div></section>
+
+<!-- NOTES -->
+<section class="page" id="p-notes"><div class="band">
+ <h2>Summary notes: the stuff examiners love</h2>
+ <p class="mut">Units 2–4 come straight from your uploaded slides. Unit 1 and RISC are summarized from the syllabus (Stallings) because they weren't in the PDFs.</p>
+ <div class="filters" id="nf"></div>
+ <div id="notesBox"></div>
+ <div class="card" style="margin-top:22px">
+  <h3>Two's complement playground</h3>
+  <div class="calc">
+   <div><label for="tc">Decimal number (8-bit, −128 to 127)</label><input id="tc" type="number" value="-18" min="-128" max="127"></div>
+   <div class="out" id="tco"></div>
+  </div>
+ </div>
+ <div class="meme" data-meme></div>
+</div></section>
+
+<!-- QUESTIONS -->
+<section class="page" id="p-questions"><div class="band">
+ <h2>Most important questions</h2>
+ <p class="mut">Tap a question for a quick answer outline. <span style="color:var(--red)">♥♥♥</span> = very likely.</p>
+ <input type="text" id="qs" placeholder="Search questions… (e.g. DMA, cache, Booth)">
+ <div class="filters" id="qf"></div>
+ <div id="qBox"></div>
+ <div class="meme" data-meme></div>
+</div></section>
+
+<!-- PAPERS -->
+<section class="page" id="p-papers"><div class="band">
+ <h2>Predicted papers · 50 marks · 3 hours</h2>
+ <div class="filters">
+  <button class="chip on" data-p="0">Paper A</button>
+  <button class="chip" data-p="1">Paper B</button>
+  <button class="btn g" id="hintT">Show answer hints</button>
+ </div>
+ <div class="paper" id="paper"></div>
+ <p class="mut" style="text-align:center;font-size:14px">Predicted from your syllabus and slides. Not the real paper, but it covers what usually comes.</p>
+ <div class="meme" data-meme></div>
+</div></section>
+
+<!-- VIDEOS -->
+<section class="page" id="p-videos"><div class="band">
+ <h2>Watch & refresh</h2>
+ <p class="mut">Each topic opens the Gate Smashers video search on YouTube and the GeeksforGeeks article search. Gate Smashers' COA videos are 10–15 min each: perfect speed-revision.</p>
+ <div class="links" style="max-width:560px;margin-bottom:18px">
+  <a class="yt" href="https://www.youtube.com/@GateSmashers/playlists" target="_blank" rel="noopener">▶ Gate Smashers playlists</a>
+  <a class="gfg" href="https://www.geeksforgeeks.org/computer-organization-and-architecture-tutorials/" target="_blank" rel="noopener">GfG COA tutorial</a>
+ </div>
+ <input type="text" id="vs" placeholder="Find a topic…">
+ <div class="grid" id="vBox" style="margin-top:14px"></div>
+ <div class="meme" data-meme></div>
+</div></section>
+
+<!-- MUSIC -->
+<section class="page" id="p-music"><div class="band">
+ <h2>Study with music</h2>
+ <div class="player">
+  <div class="card">
+   <h3>Built-in lofi machine</h3>
+   <p class="mut" style="margin-top:0">Plays right here, no login. Generated live in your browser.</p>
+   <div class="vinyl" id="vin"><i>LOFI<br>COA</i></div>
+   <div class="bars" id="bars"></div>
+   <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+    <button class="btn" id="play">▶ Play lofi</button>
+    <label style="display:flex;align-items:center;gap:8px">Vol <input type="range" id="vol" min="0" max="1" step=".05" value=".5"></label>
+   </div>
+  </div>
+  <div class="card">
+   <h3>Pomodoro focus timer</h3>
+   <div class="timer" id="tm">25:00</div>
+   <p class="mut" id="tmL" style="text-align:center;margin:0">Focus block</p>
+   <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px">
+    <button class="btn" id="tS">Start</button>
+    <button class="btn g" id="tR">Reset</button>
+    <button class="btn g" data-m="25">25 min</button>
+    <button class="btn g" data-m="5">5 min break</button>
+   </div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:18px">
+  <h3>Connect your Spotify</h3>
+  <p class="mut" style="margin-top:0">These open in Spotify, where you're logged in with your own account.</p>
+  <div class="links" id="spl"></div>
+  <p style="margin:16px 0 6px">Got your own playlist? Paste its Spotify link:</p>
+  <form id="spf" style="display:flex;gap:10px;flex-wrap:wrap">
+   <input type="url" id="spu" placeholder="https://open.spotify.com/playlist/…" style="flex:1 1 240px">
+   <button class="btn sp">Save & open</button>
+  </form>
+  <div id="spMine" class="links" style="margin-top:10px"></div>
+ </div>
+ <div class="meme" data-meme></div>
+</div></section>
+
+<footer>Made with <svg width="18" height="16" viewBox="0 0 24 22" style="vertical-align:-2px"><path fill="#ff3b5c" d="M12 21.6 10.3 20C4.2 14.5 0 10.7 0 6.1 0 2.4 2.9-.5 6.6-.5c2.1 0 4.1 1 5.4 2.5C13.3.5 15.3-.5 17.4-.5 21.1-.5 24 2.4 24 6.1c0 4.6-4.2 8.4-10.3 13.9Z"/></svg> by <b style="color:var(--cu2)">Shivam Yadav</b> · All the best for tomorrow!
+ <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="gh" id="ghF" href="https://github.com/shivamxkumar" target="_blank" rel="noopener">Follow @shivamxkumar on GitHub</a><a class="gh pf" href="https://shivamyadav.in" target="_blank" rel="noopener">🌐 Portfolio: shivamyadav.in</a></div></footer>
+
+<script>
+{
+const HEART='<svg viewBox="0 0 24 22" class="heart"><path fill="#ff3b5c" d="M12 21.6 10.3 20C4.2 14.5 0 10.7 0 6.1 0 2.4 2.9-.5 6.6-.5c2.1 0 4.1 1 5.4 2.5C13.3.5 15.3-.5 17.4-.5 21.1-.5 24 2.4 24 6.1c0 4.6-4.2 8.4-10.3 13.9Z"/></svg>';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const GH='<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>';
+document.querySelector('#ghF').innerHTML=GH+' Follow @shivamxkumar on GitHub';
+{const f=document.createElement('a');f.className='gh ghfab';f.href='https://github.com/shivamxkumar';f.target='_blank';f.rel='noopener';f.innerHTML=GH+'<span>Follow @shivamxkumar</span>';f.setAttribute('aria-label','Follow shivamxkumar on GitHub');document.body.appendChild(f)}
+
+/* ---------- NOTES DATA ---------- */
+const NOTES=[
+{u:"Unit 1",t:"Computer evolution & performance",src:"syllabus",k:["Generations: vacuum tubes (ENIAC) → transistors → ICs → VLSI/microprocessors.","Von Neumann (IAS) architecture: stored-program concept; CPU, memory, I/O; data & instructions share one memory.","Moore's law: transistors per chip double roughly every 18–24 months.","Performance: clock rate, CPI, MIPS, MFLOPS. Amdahl's law limits speedup from parallelism.","x86 evolution: 8086 → 80386 (32-bit) → Pentium (superscalar) → Core (multicore). ARM = RISC, low power, dominates embedded/mobile."],f:["CPU time = IC × CPI × T","MIPS = f / (CPI × 10⁶)","Amdahl: Speedup = 1 / ((1−f) + f/N)"],tip:"Amdahl's law numerical and CPU-time numerical are classic 5-markers."},
+{u:"Unit 1",t:"Computer function, buses & PCI",src:"syllabus",k:["Instruction cycle: fetch (PC → MAR → memory → MBR → IR, PC++) then execute; interrupt cycle checked after execute.","Interrupt classes: program, timer, I/O, hardware failure.","Bus = shared path: data, address and control lines. Bus width decides word size (data) and memory range (address).","Bus arbitration: centralized vs distributed; timing: synchronous vs asynchronous.","PCI: high-bandwidth, processor-independent bus; PCIe is point-to-point serial lanes."],f:["Addressable memory = 2^(address lines)"],tip:"Draw the instruction cycle state diagram with interrupts."},
+{u:"Unit 1",t:"Instruction sets, addressing & processor structure",src:"syllabus",k:["Instruction elements: opcode, source operand, result operand, next-instruction reference.","Operand types: addresses, numbers, characters, logical data.","Addressing modes: Immediate, Direct, Indirect, Register, Register-indirect, Displacement (relative, base, indexed), Stack.","Register organization: user-visible (general, data, address, condition codes) and control/status (PC, IR, MAR, MBR, PSW).","Pipelining: overlap stages (FI, DI, CO, FO, EI, WO). Hazards: structural, data, control. Branch handling: prefetch target, loop buffer, branch prediction, delayed branch."],f:["Pipeline speedup = nk / (k + n − 1)","Ideal speedup → k (number of stages)"],tip:"Addressing modes with EA formula + a small example each = guaranteed marks."},
+{u:"Unit 2",t:"RISC",src:"syllabus",k:["Observed: HLL programs mostly do assignments, calls and simple ops → keep instructions simple.","RISC traits: one instruction per cycle, register-to-register ops, load/store architecture, few simple addressing modes, fixed-length instructions, hardwired control.","Large register file + register windows (overlapping windows for procedure parameters).","Compiler register optimization uses graph colouring.","RISC pipelining with delayed branch / delayed load. MIPS R4000: 64-bit, 8-stage superpipeline."],f:[],tip:"RISC vs CISC comparison table is asked almost every year."},
+{u:"Unit 2",t:"Control unit: functions & signals",src:"notes",k:["CU directs the processor: fetches, decodes and generates control signals for ALU, memory, I/O.","Two basic tasks: Sequencing (step through micro-ops in order) and Execution (cause the micro-ops to happen).","Inputs: clock, instruction register, flags, control signals from control bus.","Outputs: signals within the processor (register transfers, ALU function) and to the control bus (memory & I/O).","8085 timing signals: CLK OUT, X1/X2, ALE (address latch in T1), S0/S1 (status), IO/M̄, RD̄, WR̄."],f:["Opcode fetch: S1 S0 = 1 1","IO/M̄ = 0 → memory, 1 → I/O"],tip:"Draw the CU block diagram with its inputs & outputs; explain MOV A,B timing (RD̄ low in T2, T3)."},
+{u:"Unit 2",t:"Hardwired vs microprogrammed control",src:"notes",k:["Hardwired: gates, flip-flops, decoders and a sequence counter generate signals from opcode + timing state + flags.","Hardwired = fast, but complex to design, costly, hard to modify or extend.","Microprogrammed: each machine instruction triggers a microprogram stored in control memory (ROM).","Control Address Register (CAR) → control memory → Control Data Register; next-address generator (sequencer) picks the next micro-instruction.","Control word specifies one or more micro-operations. Easier to change, slower."],f:[],tip:"Comparison table (speed, flexibility, cost, used in RISC/CISC) = sure-shot 5 marks."},
+{u:"Unit 2",t:"ILP & superscalar processors",src:"notes",k:["ILP: run independent instructions at the same time inside one core. Example: c=a+b and d=e−f run together, g=c*d waits → 3 ops in 2 time units.","Goal: lower CPI (raise IPC).","Dynamic (hardware) ILP: out-of-order execution, register renaming, branch prediction. Static (compiler) ILP: VLIW, Itanium.","Limits: true data dependency (RAW), name dependencies (WAR, WAW), control dependency.","Superscalar: multiple functional units (ALUs, FPUs), dynamic scheduling, out-of-order execution with reorder buffer for in-order commit. IPC > 1.","Challenges: hardware complexity, power, stalls from mispredictions."],f:["IPC > 1 for superscalar"],tip:"Know RAW/WAR/WAW with a 2-line code example each."},
+{u:"Unit 3",t:"I/O modules & external devices",src:"notes",k:["Peripherals can't sit directly on the system bus: speed mismatch (slower or faster) and different data formats/word lengths.","Device types: human-readable (printer, keyboard), machine-readable (disk, sensors), communication (WiFi, Bluetooth).","Keyboard uses IRA (7-bit, 128 characters): printable and control.","I/O module functions: control & timing, processor communication, device communication, data buffering, error detection (parity bit).","Processor communication: command decoding, data, status reporting (BUSY/READY), address recognition."],f:["Even parity: total 1s in byte is even"],tip:"List the 5 functions of an I/O module with one line each, plus the I/O module block diagram."},
+{u:"Unit 3",t:"Programmed, interrupt-driven I/O and DMA",src:"notes",k:["Programmed I/O: CPU issues command then keeps polling the status register. No interrupts → CPU wastes time.","I/O commands: Control, Test, Read, Write.","Interrupt-driven I/O: CPU issues command, does other work, I/O module interrupts when ready; CPU saves context (PC, registers), services, resumes.","Both still push every word through the CPU: transfer rate limited, CPU tied up.","DMA: extra module takes over the bus; CPU sends read/write, device address, start memory address, word count. DMA moves the whole block, interrupts only at the end.","Cycle stealing: DMA pauses the CPU for one bus cycle at a time."],f:["CPU involved only at start and end of DMA transfer"],tip:"Comparison of the 3 I/O techniques + DMA block diagram is the #1 Unit 3 question."},
+{u:"Unit 3",t:"I/O channels & processors",src:"notes",k:["Evolution: CPU controls device directly → I/O module → interrupts → DMA → I/O channel (executes I/O instructions) → I/O processor (own local memory).","Selector channel: one high-speed device at a time.","Multiplexor channel: many devices at once (byte or block multiplexor)."],f:[],tip:"Write the 6 evolution steps in order."},
+{u:"Unit 3",t:"Memory hierarchy & locality",src:"notes",k:["Locality: temporal (same location again soon) and spatial (nearby locations soon).","Hierarchy top→bottom: registers → L1 (split I/D) → L2 → L3/L4 (shared) → main memory (DRAM) → disk/tape.","Going down: cost per bit ↓, capacity ↑, access time ↑, access frequency ↓.","Cache uses SRAM (some higher levels use eDRAM). Main memory is visible to programmer, cache is not.","Registers, cache, main memory are volatile; secondary storage is non-volatile."],f:["T_avg = H·T1 + (1−H)(T1 + T2)"],tip:"Draw the hierarchy pyramid with the 4 trends marked."},
+{u:"Unit 3",t:"Cache memory & mapping",src:"notes",k:["Main memory: 2ⁿ words in blocks of K words → M = 2ⁿ/K blocks. Cache: m lines, each K words + tag (m ≪ M).","Direct mapping: block j → line j mod m. Address = Tag | Line | Word. Simple, but thrashing.","Fully associative: any block in any line. Address = Tag | Word. Flexible, expensive comparison.","Set-associative: m = v × k (v sets, k lines each); block j → set j mod v. Address = Tag | Set | Word.","Design elements: size, mapping, replacement (LRU, FIFO, LFU, random), write policy (write-through, write-back), line size, number of caches.","ARM: split L1 I-cache & D-cache (modified Harvard, 16–32 KB), unified L2/L3, L2 often 8-way set associative."],f:["Line = j mod m","Set = j mod v","Word bits = log₂(block size)"],tip:"Address-split numerical (tag/line/word) is almost guaranteed. Practise one each for direct & set-associative."},
+{u:"Unit 3",t:"Virtual memory, memory management & secondary storage",src:"notes",k:["Virtual memory: run programs bigger than RAM by using disk as extension. Program split into pages; only needed pages loaded.","When RAM is full, OS swaps out a less-recently-used page (paging/swapping). Page table + TLB translate logical → physical.","Memory management requirements: Relocation, Protection, Sharing, Logical organization, Physical organization.","Performance: hierarchy, latency vs bandwidth, DDR4/DDR5, memory channels, cache hit ratio, swapping.","Secondary storage: magnetic (HDD, tape), solid-state (SSD, USB, SD), optical (CD, DVD, Blu-ray), cloud."],f:[],tip:"5 memory management requirements = easy 5 marks."},
+{u:"Unit 4",t:"ALU & integer representation",src:"notes",k:["ALU does the actual arithmetic & logic; everything else exists to feed it data and take results away.","Sign-magnitude: MSB is sign. +18 = 00010010, −18 = 10010010. Drawbacks: two zeros, sign+magnitude logic for add/sub.","Two's complement: range −2ⁿ⁻¹ to 2ⁿ⁻¹−1 (4-bit: −8 to +7). Single zero.","Negation: invert all bits, add 1.","Overflow: adding two same-sign numbers gives opposite-sign result.","Subtraction: A − B = A + (two's complement of B).","Sign extension: copy sign bit into new left bits (−18: 11101110 → 1111111111101110)."],f:["Range = −2ⁿ⁻¹ … 2ⁿ⁻¹−1"],tip:"The 4-bit comparison table (sign-mag vs two's comp) and sign extension are favourites."},
+{u:"Unit 4",t:"Integer arithmetic: multiply & divide",src:"syllabus",k:["Unsigned multiplication: shift-and-add using registers A, Q, M and carry C.","Booth's algorithm (signed): look at Q0 and Q−1: 10 → A = A − M; 01 → A = A + M; 00/11 → nothing; then arithmetic shift right A,Q,Q−1. Repeat n times.","Division: restoring and non-restoring algorithms using A, Q, M."],f:["Booth: 10 → A−M, 01 → A+M, then ASR"],tip:"Booth's multiplication of two small signed numbers (e.g. 7 × −3) with a full step table: 10 marks."},
+{u:"Unit 4",t:"Floating-point representation & arithmetic",src:"syllabus",k:["Form: ±S × B^E (sign, significand, exponent). Normalized: leading 1 is implicit.","IEEE 754 single: 1 sign | 8 exponent (bias 127) | 23 fraction. Double: 1 | 11 (bias 1023) | 52.","Special values: exponent all 0 & fraction 0 → zero; all 1 & fraction 0 → ±∞; all 1 & fraction ≠ 0 → NaN; exponent 0 & fraction ≠ 0 → denormalized.","Add/Sub: check zeros → align significands (shift smaller) → add/subtract → normalize & round.","Multiply: add exponents (subtract bias), multiply significands, normalize. Divide: subtract exponents (add bias), divide significands.","Rounding: nearest, toward +∞, toward −∞, toward 0. Guard bits improve accuracy."],f:["Value = (−1)^S × 1.F × 2^(E−127)"],tip:"Convert a decimal like −12.375 to IEEE 754 single (answer C1460000H)."}
+];
+
+/* ---------- QUESTIONS ---------- */
+const QS=[
+["Unit 1",3,"Explain the instruction cycle with interrupts using a state diagram.","Fetch → decode → operand fetch → execute → store → interrupt check. If interrupt: save PC, load ISR address."],
+["Unit 1",3,"Explain different addressing modes with effective-address formula and example.","Immediate (operand=A), Direct (EA=A), Indirect (EA=(A)), Register (EA=R), Register-indirect (EA=(R)), Displacement (EA=A+(R)), Stack."],
+["Unit 1",2,"Derive speedup of a k-stage pipeline. A 4-stage pipeline runs 100 instructions: find speedup.","S = nk/(k+n−1) = 400/103 ≈ 3.88."],
+["Unit 1",2,"State Amdahl's law. What is the speedup if 60% of a program is parallelized on 4 processors?","1/((0.4)+(0.6/4)) = 1/0.55 ≈ 1.82."],
+["Unit 1",2,"Explain pipeline hazards and techniques for handling branches.","Structural, data, control. Branch: multiple streams, prefetch target, loop buffer, branch prediction, delayed branch."],
+["Unit 1",1,"Explain bus interconnection and the PCI bus.","Data/address/control lines; multiple bus hierarchy; PCI: processor-independent, high-bandwidth, arbitration."],
+["Unit 2",3,"Compare RISC and CISC architectures.","Instruction count/length, addressing modes, CPI, registers, control (hardwired vs microprogrammed), compiler complexity."],
+["Unit 2",2,"Explain register windows and compiler-based register optimization.","Overlapping windows: parameter/local/temporary registers, circular buffer. Graph colouring assigns variables to registers."],
+["Unit 2",3,"Compare hardwired and microprogrammed control units with diagrams.","Hardwired: decoder + sequence counter + logic gates; fast, rigid. Microprogrammed: CAR, control memory, sequencer; flexible, slower."],
+["Unit 2",3,"What are the functions of a control unit? Draw its block diagram with inputs and outputs.","Sequencing & execution. Inputs: clock, IR, flags, control bus. Outputs: internal control signals, control bus signals."],
+["Unit 2",2,"Explain microinstruction sequencing and execution.","CAR holds address → fetch from control memory → execute control word → next address via increment, branch or mapping of opcode."],
+["Unit 2",2,"Explain the timing diagram of MOV A,B in 8085.","Opcode fetch in T1–T4: ALE high in T1, RD̄ low in T2–T3, IO/M̄ = 0, S1S0 = 11, WR̄ stays high."],
+["Unit 2",3,"What is ILP? Explain its approaches and limitations (RAW, WAR, WAW, control dependency).","Dynamic (OoO, renaming, prediction) vs static (VLIW). Give a 2-instruction example for each dependency."],
+["Unit 2",3,"What is a superscalar processor? Explain working, advantages and challenges.","Multiple units, dynamic scheduling, OoO + reorder buffer; IPC > 1; complexity, power, stalls."],
+["Unit 2",1,"Explain the superscalar design of Pentium 4 / ARM Cortex-A8.","P4: front end translates x86 to micro-ops, trace cache, OoO core. A8: dual-issue, in-order, 13-stage integer pipeline."],
+["Unit 3",3,"Compare programmed I/O, interrupt-driven I/O and DMA.","CPU involvement, polling vs interrupt vs block transfer, speed, hardware needed."],
+["Unit 3",3,"Explain DMA with block diagram. What is cycle stealing?","CPU gives R/W, device address, start address, word count. DMA uses bus, interrupts at end. Cycle stealing = DMA pauses CPU per bus cycle."],
+["Unit 3",3,"Explain the functions of an I/O module with block diagram.","Control & timing, processor comm., device comm., buffering, error detection; data/status/control registers + I/O logic."],
+["Unit 3",2,"Why can't peripherals be connected directly to the system bus?","Speed mismatch both ways, different data formats and word lengths, variety of devices."],
+["Unit 3",2,"Explain interrupt-driven I/O. How does the processor handle an interrupt?","Issue READ, do other work, check interrupt after each instruction, save context, run ISR, restore."],
+["Unit 3",2,"Explain the evolution of I/O function; selector vs multiplexor channels.","6 steps up to I/O processor. Selector: one fast device. Multiplexor: many devices interleaved."],
+["Unit 3",3,"Explain memory hierarchy and principle of locality.","Pyramid + trends; temporal & spatial locality with loop/array example."],
+["Unit 3",3,"Explain cache mapping techniques. A 64 KB cache with 16-byte blocks and 16 MB main memory: give the address format for direct and 2-way set-associative mapping.","24-bit address. Direct: 4096 lines → Tag 8 | Line 12 | Word 4. 2-way: 2048 sets → Tag 9 | Set 11 | Word 4."],
+["Unit 3",2,"Explain elements of cache design (replacement & write policies).","Size, mapping, LRU/FIFO/LFU/random, write-through vs write-back, line size, multilevel, unified vs split."],
+["Unit 3",2,"Cache access 10 ns, memory 100 ns, hit ratio 0.95. Find average access time.","Hierarchical: 0.95×10 + 0.05×110 = 15 ns. (Simultaneous: 0.95×10 + 0.05×100 = 14.5 ns.)"],
+["Unit 3",2,"What is virtual memory? Explain paging and swapping.","Pages on disk, page table / TLB, page fault, replace LRU page."],
+["Unit 3",2,"State the memory management requirements.","Relocation, protection, sharing, logical organization, physical organization."],
+["Unit 3",1,"Explain ARM cache organization.","Split L1 I/D (modified Harvard), unified L2/L3, L2 often 8-way set associative."],
+["Unit 4",3,"Explain Booth's algorithm with flowchart. Multiply 7 × (−3).","M=0111, Q=1101; 4 cycles; result 11101011 = −21."],
+["Unit 4",3,"Explain IEEE 754 single and double precision. Represent −12.375.","1100.011 = 1.100011×2³; E=130; 1 10000010 10001100…0 = C1460000H."],
+["Unit 4",2,"Explain sign-magnitude vs two's complement. Why is two's complement preferred?","Two zeros & complex add logic vs single zero & simple adder. Show 4-bit table."],
+["Unit 4",2,"State the overflow rule and sign-extension rule for two's complement.","Same-sign addition giving opposite sign. Extend by copying sign bit."],
+["Unit 4",2,"Explain floating-point addition/subtraction steps.","Check zero, align significands, add, normalize, round."],
+["Unit 4",2,"Explain restoring / non-restoring division.","Shift A,Q left; A=A−M; if A<0 restore (A=A+M), Q0=0 else Q0=1."],
+["Unit 4",1,"Draw and explain the ALU block diagram (inputs, outputs, flags).","Operands from registers, control signals from CU, outputs to registers + flags (zero, carry, overflow, sign)."]
+];
+
+/* ---------- PAPERS ---------- */
+const PAPERS=[
+{n:"A",secs:[
+ ["Section A · Answer all · 5 × 2 = 10",[
+  ["Differentiate temporal and spatial locality.","Same location again vs nearby locations.",2],
+  ["Represent −18 in 8-bit sign-magnitude and two's complement.","10010010 and 11101110.",2],
+  ["What is cycle stealing in DMA?","DMA suspends CPU for one bus cycle to transfer a word.",2],
+  ["Define superscalar processor. What is its ideal IPC?","Multiple execution units; IPC > 1.",2],
+  ["List any four functions of an I/O module.","Control & timing, processor comm., device comm., buffering, error detection.",2]]],
+ ["Section B · Answer any 4 of 5 · 4 × 5 = 20",[
+  ["Compare hardwired and microprogrammed control units.","Table: speed, flexibility, cost, complexity, use.",5],
+  ["Explain interrupt-driven I/O. How is it better than programmed I/O?","No busy-waiting; context save; still every word via CPU.",5],
+  ["A 4-stage pipeline runs 200 instructions, 10 ns per stage. Find time with and without pipelining and speedup.","Non-pipe: 200×4×10 = 8000 ns. Pipe: (4+199)×10 = 2030 ns. S ≈ 3.94.",5],
+  ["Explain the 5 requirements of memory management.","Relocation, protection, sharing, logical & physical organization.",5],
+  ["Explain RAW, WAR and WAW dependencies with examples.","RAW: true; WAR/WAW: name dependencies removed by renaming.",5]]],
+ ["Section C · Answer any 2 of 3 · 2 × 10 = 20",[
+  ["(a) Explain cache mapping techniques. (b) A 32 KB cache with 32-byte lines and 4 GB byte-addressable memory: give address format for direct and 4-way set-associative mapping.","32-bit address. Direct: 1024 lines → Tag 17 | Line 10 | Word 5. 4-way: 256 sets → Tag 19 | Set 8 | Word 5.",10],
+  ["Explain Booth's algorithm with flowchart and multiply (−6) × 5 using 4-bit registers.","M=1010, Q=0101 → result 11100010 = −30.",10],
+  ["Explain DMA in detail with block diagram and compare all three I/O techniques.","Registers: data, address, count; control logic; comparison table.",10]]]
+]},
+{n:"B",secs:[
+ ["Section A · Answer all · 5 × 2 = 10",[
+  ["What are the two basic tasks of a control unit?","Sequencing and execution.",2],
+  ["State the overflow rule in two's complement addition.","Same-sign operands give opposite-sign result.",2],
+  ["Why is L1 cache split into I-cache and D-cache?","Simultaneous instruction fetch and data access; no structural hazard.",2],
+  ["Give the format of IEEE 754 single precision.","1 | 8 (bias 127) | 23.",2],
+  ["Name the four types of I/O commands.","Control, test, read, write.",2]]],
+ ["Section B · Answer any 4 of 5 · 4 × 5 = 20",[
+  ["Explain the memory hierarchy with diagram and its characteristics.","Pyramid; cost ↓, capacity ↑, access time ↑, frequency ↓.",5],
+  ["Compare RISC and CISC with examples.","MIPS/ARM vs x86; 6-row table.",5],
+  ["Cache hit 0.9, cache 20 ns, memory 120 ns. Find average access time (hierarchical access).","0.9×20 + 0.1×140 = 32 ns.",5],
+  ["Explain the working of a microprogrammed control unit with block diagram.","CAR → control memory → CDR → decoder; sequencer.",5],
+  ["Explain virtual memory, paging and swapping.","Pages, page table, page fault, LRU replacement.",5]]],
+ ["Section C · Answer any 2 of 3 · 2 × 10 = 20",[
+  ["(a) Explain IEEE 754 representation with special values. (b) Convert 85.125 to single precision.","1010101.001 = 1.010101001×2⁶; E=133 → 0 10000101 01010100100…0 = 42AA4000H.",10],
+  ["What is ILP? Explain superscalar processor organization, design issues and limitations.","ILP approaches, OoO, renaming, reorder buffer, dependencies, P4 / Cortex-A8.",10],
+  ["Explain I/O module structure, I/O channels and evolution of I/O function.","Block diagram; selector vs multiplexor; 6 evolution steps.",10]]]
+]}
+];
+
+/* ---------- VIDEOS ---------- */
+const VT=[["Instruction cycle & interrupts","instruction cycle"],["Addressing modes","addressing modes"],["Instruction pipelining","pipelining"],["Pipeline hazards","pipeline hazards"],["Amdahl's law","amdahl law"],["RISC vs CISC","RISC vs CISC"],["Hardwired control unit","hardwired control unit"],["Microprogrammed control unit","microprogrammed control unit"],["Micro-operations","micro operations"],["Superscalar & ILP","superscalar processor"],["Programmed & interrupt I/O","programmed I/O interrupt driven I/O"],["DMA & cycle stealing","DMA direct memory access"],["I/O processor & channels","I/O channel processor"],["Memory hierarchy","memory hierarchy"],["Cache direct mapping","direct mapping cache"],["Set-associative mapping","set associative mapping"],["Cache replacement & write policy","write through write back"],["Virtual memory & paging","virtual memory paging"],["Two's complement","2's complement"],["Booth's algorithm","booth algorithm"],["Restoring division","restoring division"],["IEEE 754 floating point","IEEE 754 floating point"]];
+
+/* ---------- MEMES (original captions) ---------- */
+const MEMES=[
+["Me reading DMA at 2 AM","😎","CPU: chilling","🤯","Me: doing cycle stealing on my own sleep"],
+["When the paper says 'Booth's algorithm'","🙂","Expectation: easy 10 marks","💀","Reality: forgot the shift"],
+["Cache hit vs cache miss","🥳","Topic I read last night","😭","Topic that actually came"],
+["Hardwired vs Microprogrammed","⚡","Topper: fast & rigid","🐢","Me: slow but flexible"],
+["Two's complement of my motivation","📈","Before exam: +127","📉","During exam: overflow to −128"],
+["Pipeline hazards in real life","🧠","Brain: fetch, decode","🛑","Exam hall: stall"],
+["Virtual memory be like","🗄️","Syllabus: 4 units","🤏","My RAM: 1 page at a time"],
+["Superscalar student","🧑‍🎓","Normal: 1 topic per hour","🚀","Me tonight: IPC > 1"]
+];
+let mi=Math.floor(Math.random()*MEMES.length);
+function memeHTML(m){return `<div class="top">${m[0]}</div><div class="pic"><div>${m[1]}<small>${m[2]}</small></div><div>${m[3]}<small>${m[4]}</small></div></div><div class="foot"><span>meme.exe · COA edition</span><button type="button">Next meme ↻</button></div>`}
+function drawMemes(){$$('[data-meme]').forEach((el,i)=>{el.innerHTML=memeHTML(MEMES[(mi+i)%MEMES.length])})}
+document.addEventListener('click',e=>{if(e.target.closest('.meme .foot button')){mi=(mi+1)%MEMES.length;drawMemes()}});
+
+/* ---------- HOME ---------- */
+const tr=$('#tr');let paths='';
+const routes=[[200,120,200,40,60,40],[200,280,200,360,340,360],[120,200,40,200,40,60],[280,200,360,200,360,340],[150,120,150,70,20,70],[250,280,250,330,380,330],[120,250,70,250,70,380],[280,150,330,150,330,20]];
+routes.forEach((r,i)=>{const d=`M${r[0]} ${r[1]}L${r[2]} ${r[3]}L${r[4]} ${r[5]}`;paths+=`<path class="trace" d="${d}"/><path class="pulse" d="${d}" style="animation-delay:${i*.33}s"/><circle cx="${r[4]}" cy="${r[5]}" r="7" fill="#07291f" stroke="#e0a458" stroke-width="3"/>`});
+tr.innerHTML=paths;
+const UNITS=[["Unit 1","14 hrs","Evolution, performance, buses, instruction sets, pipelining"],["Unit 2","10 hrs","RISC, control unit, ILP & superscalar"],["Unit 3","10 hrs","I/O techniques, DMA, memory hierarchy, cache, virtual memory"],["Unit 4","8 hrs","ALU, integer & floating-point arithmetic"]];
+$('#units').innerHTML=UNITS.map((u,i)=>`<a class="card" href="#notes" data-u="${u[0]}" style="text-decoration:none;color:inherit;animation-delay:${i*.08}s"><span class="tag">${u[1]}</span><h3>${u[0]}</h3><div class="mut">${u[2]}</div></a>`).join('');
+$('#units').addEventListener('click',e=>{const c=e.target.closest('[data-u]');if(c)nf=c.dataset.u});
+function cd(){const t=new Date();const ex=new Date(t);ex.setDate(t.getDate()+1);ex.setHours(10,0,0,0);let s=Math.max(0,(ex-t)/1000|0);
+ $('#cd').innerHTML=[["hrs",s/3600|0],["min",(s%3600)/60|0],["sec",s%60]].map(x=>`<div><b>${String(x[1]).padStart(2,'0')}</b><span class="mut">${x[0]}</span></div>`).join('')+'<div style="text-align:left;display:flex;align-items:center"><span class="mut" style="font-size:14px">until a 10 AM exam<br>tomorrow</span></div>'}
+cd();setInterval(cd,1000);
+
+/* ---------- NOTES render ---------- */
+let nf='All';
+function renderNotes(){
+ $('#nf').innerHTML=['All','Unit 1','Unit 2','Unit 3','Unit 4'].map(u=>`<button class="chip ${u==nf?'on':''}" data-nf="${u}">${u}</button>`).join('');
+ const L=NOTES.filter(n=>nf=='All'||n.u==nf);
+ $('#notesBox').innerHTML='<div class="grid">'+L.map((n,i)=>`<div class="card" style="animation-delay:${i*.05}s"><span class="tag">${n.u}</span>${n.src=='syllabus'?'<span class="tag r">from syllabus</span>':''}<h3>${n.t}</h3><ul>${n.k.map(k=>`<li>${k}</li>`).join('')}</ul>${n.f.length?'<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">'+n.f.map(f=>`<span class="f">${f}</span>`).join('')+'</div>':''}<div class="tip"><b>Exam tip:</b> ${n.tip}</div></div>`).join('')+'</div>';
+}
+$('#nf').addEventListener('click',e=>{const b=e.target.closest('[data-nf]');if(b){nf=b.dataset.nf;renderNotes()}});
+function tc(){const v=parseInt($('#tc').value,10);if(isNaN(v)||v<-128||v>127){$('#tco').textContent='Enter a value from −128 to 127';return}
+ const b=(v&255).toString(2).padStart(8,'0');const sm=v<0?(v==-128?'not representable':'1'+(-v).toString(2).padStart(7,'0')):'0'+v.toString(2).padStart(7,'0');
+ const e16=(v&65535).toString(2).padStart(16,'0');
+ $('#tco').innerHTML=`Two's comp: ${b}<br>Sign-mag: ${sm}<br>16-bit sign-extended: ${e16}`}
+$('#tc').addEventListener('input',tc);tc();
+
+/* ---------- QUESTIONS render ---------- */
+let qf='All';
+function renderQ(){
+ $('#qf').innerHTML=['All','Unit 1','Unit 2','Unit 3','Unit 4','♥♥♥ only'].map(u=>`<button class="chip ${u==qf?'on':''}" data-qf="${u}">${u}</button>`).join('');
+ const s=$('#qs').value.toLowerCase();
+ const L=QS.filter(q=>(qf=='All'||q[0]==qf||(qf=='♥♥♥ only'&&q[1]==3))&&(q[2]+q[3]).toLowerCase().includes(s));
+ $('#qBox').innerHTML=L.length?L.map(q=>`<details><summary><span><span class="tag">${q[0]}</span>${q[2]}</span><span class="stars">${'♥'.repeat(q[1])}${'♡'.repeat(3-q[1])}</span></summary><div class="ans"><b style="color:var(--cu2)">Answer outline:</b> ${q[3]}</div></details>`).join(''):'<p class="mut">No questions match that search.</p>';
+}
+$('#qf').addEventListener('click',e=>{const b=e.target.closest('[data-qf]');if(b){qf=b.dataset.qf;renderQ()}});
+$('#qs').addEventListener('input',renderQ);
+
+/* ---------- PAPER render ---------- */
+let pi=0;
+function renderP(){const p=PAPERS[pi];let n=0;
+ $('#paper').innerHTML=`<div class="stamp">PREDICTED</div><h2>End Semester Examination</h2><p style="text-align:center;margin:4px 0">Computer Architecture & Organization (CS301) · Paper ${p.n}</p><div class="meta"><span>Time: 3 Hours</span><span>Max. Marks: 50</span></div><p style="font-size:14px;margin:0"><i>Instructions: Draw neat diagrams wherever necessary. Assume suitable data if missing.</i></p>`+
+ p.secs.map(s=>`<h4>${s[0]}</h4><ol start="${n+1}">${s[1].map(q=>{n++;return `<li><span class="mk">[${q[2]}]</span>${q[0]}<div class="hint">Hint: ${q[1]}</div></li>`}).join('')}</ol>`).join('');
+ $$('[data-p]').forEach(b=>b.classList.toggle('on',+b.dataset.p==pi))}
+$$('[data-p]').forEach(b=>b.addEventListener('click',()=>{pi=+b.dataset.p;renderP()}));
+$('#hintT').addEventListener('click',e=>{const on=$('#paper').classList.toggle('show');e.target.textContent=on?'Hide answer hints':'Show answer hints'});
+
+/* ---------- VIDEOS render ---------- */
+function renderV(){const s=$('#vs').value.toLowerCase();
+ $('#vBox').innerHTML=VT.filter(v=>v[0].toLowerCase().includes(s)).map((v,i)=>`<div class="card vid" style="animation-delay:${i*.03}s"><div class="thumb"><span>${v[0]}</span></div><div class="links"><a class="yt" target="_blank" rel="noopener" href="https://www.youtube.com/@GateSmashers/search?query=${encodeURIComponent(v[1])}">▶ Gate Smashers</a><a class="gfg" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent('geeksforgeeks '+v[1]+' computer organization')}">GfG article</a></div></div>`).join('')}
+$('#vs').addEventListener('input',renderV);
+
+/* ---------- MUSIC: lofi generator ---------- */
+let ac=null,master=null,playing=false,timerId=null,step=0,analyser=null;
+const CH=[[57,60,64,67],[53,57,60,64],[55,59,62,65],[52,55,59,62]];
+const hz=m=>440*2**((m-69)/12);
+function tone(f,t,d,type,g){const o=ac.createOscillator(),v=ac.createGain(),lp=ac.createBiquadFilter();o.type=type;o.frequency.value=f;lp.type='lowpass';lp.frequency.value=1200;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.05);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(lp).connect(v).connect(master);o.start(t);o.stop(t+d+.05)}
+function noiseHit(t,d,g,hp){const b=ac.createBuffer(1,ac.sampleRate*d,ac.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(1-i/x.length)**3;const s=ac.createBufferSource(),v=ac.createGain(),f=ac.createBiquadFilter();f.type='highpass';f.frequency.value=hp;s.buffer=b;v.gain.value=g;s.connect(f).connect(v).connect(master);s.start(t)}
+function kick(t){const o=ac.createOscillator(),v=ac.createGain();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(40,t+.25);v.gain.setValueAtTime(.7,t);v.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(v).connect(master);o.start(t);o.stop(t+.35)}
+const BEAT=60/72/2;
+function sched(){const t=ac.currentTime+.1;const s=step%32,bar=(step/8|0)%4;
+ if(s%8==0){CH[bar].forEach(m=>tone(hz(m),t,BEAT*8,'triangle',.06));tone(hz(CH[bar][0]-12),t,BEAT*6,'sine',.18)}
+ if(s%8==0||s%8==5)kick(t);if(s%8==4)noiseHit(t,.2,.25,1500);noiseHit(t,.05,.06,7000);
+ if(Math.random()<.35)tone(hz(CH[bar][Math.random()*4|0]+12),t,BEAT*2,'sine',.05);
+ step++}
+function startMusic(){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();analyser=ac.createAnalyser();analyser.fftSize=64;master.connect(analyser).connect(ac.destination);
+ const crackle=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),c=crackle.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()<.0008?(Math.random()*2-1)*.6:(Math.random()*2-1)*.008;const cs=ac.createBufferSource();cs.buffer=crackle;cs.loop=true;cs.connect(master);cs.start()}
+ ac.resume();master.gain.value=+$('#vol').value;timerId=setInterval(sched,BEAT*1000);playing=true}
+function stopMusic(){clearInterval(timerId);if(ac)ac.suspend();playing=false}
+$('#bars').innerHTML='<span></span>'.repeat(16);
+$('#play').addEventListener('click',()=>{try{playing?stopMusic():startMusic()}catch(e){$('#play').textContent='Audio blocked here';return}$('#play').textContent=playing?'❚❚ Pause':'▶ Play lofi';$('#vin').classList.toggle('spin',playing)});
+$('#vol').addEventListener('input',e=>{if(master)master.gain.value=+e.target.value});
+const bars=$$('#bars span');(function viz(){if(analyser&&playing){const d=new Uint8Array(analyser.frequencyBinCount);analyser.getByteFrequencyData(d);bars.forEach((b,i)=>b.style.height=(6+d[i+1]/255*34)+'px')}else bars.forEach(b=>b.style.height='6px');requestAnimationFrame(viz)})();
+
+/* Pomodoro */
+let tLeft=1500,tRun=null,tMode=25;
+const tShow=()=>{$('#tm').textContent=`${String(tLeft/60|0).padStart(2,'0')}:${String(tLeft%60).padStart(2,'0')}`};
+$('#tS').addEventListener('click',e=>{if(tRun){clearInterval(tRun);tRun=null;e.target.textContent='Start';return}e.target.textContent='Pause';tRun=setInterval(()=>{tLeft--;tShow();if(tLeft<=0){clearInterval(tRun);tRun=null;$('#tS').textContent='Start';$('#tmL').textContent=tMode==25?'Done! Take a 5 min break 🎉':'Break over, back to COA!';toast('Timer done! Keep going')}},1000)});
+$('#tR').addEventListener('click',()=>{clearInterval(tRun);tRun=null;$('#tS').textContent='Start';tLeft=tMode*60;tShow()});
+$$('[data-m]').forEach(b=>b.addEventListener('click',()=>{tMode=+b.dataset.m;clearInterval(tRun);tRun=null;$('#tS').textContent='Start';tLeft=tMode*60;$('#tmL').textContent=tMode==25?'Focus block':'Break';tShow()}));
+
+/* Spotify */
+const SP=[["Lofi Beats","37i9dQZF1DWWQRwui0ExPn"],["Deep Focus","37i9dQZF1DWZeKCadgRdKQ"],["Peaceful Piano","37i9dQZF1DX4sWSpwq3LiO"],["Brain Food","37i9dQZF1DWXLeA8Omikj7"]];
+$('#spl').innerHTML=SP.map(p=>`<a class="sp" target="_blank" rel="noopener" href="https://open.spotify.com/playlist/${p[1]}">♫ ${p[0]}</a>`).join('')+`<a class="sp" target="_blank" rel="noopener" href="https://open.spotify.com/">Open Spotify</a>`;
+function mine(){let u='';try{u=localStorage.getItem('coaSp')||''}catch(e){}
+ const box=$('#spMine');box.innerHTML='';if(u){const a=document.createElement('a');a.className='sp';a.target='_blank';a.rel='noopener';a.href=u;a.textContent='♫ My saved playlist';box.appendChild(a)}}
+$('#spf').addEventListener('submit',e=>{e.preventDefault();const u=$('#spu').value.trim();
+ if(!/^https:\/\/open\.spotify\.com\//.test(u)){toast('Paste an open.spotify.com link');return}
+ try{localStorage.setItem('coaSp',u)}catch(err){}mine();const a=$('#spMine a');if(a)a.click()});
+mine();
+
+/* ---------- POPUP + ROUTER ---------- */
+function toast(msg){$$('.toast').forEach(t=>t.remove());const t=document.createElement('div');t.className='toast';t.innerHTML='<svg width="20" height="18" viewBox="0 0 24 22"><path fill="#ff3b5c" d="M12 21.6 10.3 20C4.2 14.5 0 10.7 0 6.1 0 2.4 2.9-.5 6.6-.5c2.1 0 4.1 1 5.4 2.5C13.3.5 15.3-.5 17.4-.5 21.1-.5 24 2.4 24 6.1c0 4.6-4.2 8.4-10.3 13.9Z"/></svg>';t.append(msg);document.body.appendChild(t);setTimeout(()=>t.remove(),2500)}
+function hearts(x,y){for(let i=0;i<8;i++){const h=document.createElement('span');h.className='fh';h.textContent='❤';h.style.left=(x+(Math.random()*120-60))+'px';h.style.top=(y+(Math.random()*40-20))+'px';h.style.animationDelay=(i*.08)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),2600)}}
+const NAMES={home:'Home',notes:'Summary notes',questions:'Important questions',papers:'Predicted papers',videos:'Videos + GfG',music:'Study with music'};
+function modal(page){const o=document.createElement('div');o.className='ov';
+ o.innerHTML=`<div class="modal" role="dialog" aria-modal="true">${HEART}<div style="font:700 15px Chakra Petch;color:var(--mut);letter-spacing:.5px">${NAMES[page]}</div><h2 style="margin:.2em 0">Made by Shivam Yadav</h2><p class="mut" style="margin:0 0 14px">Built with love for the night before the COA end-sem. You've got this.</p><a class="gh" href="https://github.com/shivamxkumar" target="_blank" rel="noopener" >${GH} Follow @shivamxkumar</a> <a class="gh pf" href="https://shivamyadav.in" target="_blank" rel="noopener" style="margin-top:8px">🌐 shivamyadav.in</a><br><br><button class="btn" type="button">Let's study →</button></div>`;
+ document.body.appendChild(o);const close=()=>{const r=o.querySelector('.btn').getBoundingClientRect();hearts(r.left+r.width/2,r.top);o.remove()};
+ o.querySelector('.btn').addEventListener('click',close);o.addEventListener('click',e=>{if(e.target==o)close()});o.querySelector('.btn').focus();setTimeout(()=>{if(o.isConnected)close()},4500)}
+let first=true;
+function route(){const h=(location.hash||'#home').slice(1);const page=NAMES[h]?h:'home';
+ $$('.page').forEach(p=>p.classList.toggle('on',p.id=='p-'+page));
+ $$('#nav .chip').forEach(c=>c.classList.toggle('on',c.getAttribute('href')=='#'+page));
+ if(page=='notes')renderNotes();if(page=='questions')renderQ();if(page=='papers')renderP();if(page=='videos')renderV();
+ drawMemes();window.scrollTo({top:0});
+ $$('.ov').forEach(o=>o.remove());modal(page);first=false}
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
