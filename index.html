@@ -499,7 +499,7 @@ function route(){const h=(location.hash||'#home').slice(1);const page=NAMES[h]?h
  $$('#nav .chip').forEach(c=>c.classList.toggle('on',c.getAttribute('href')=='#'+page));
  if(page=='notes')renderNotes();if(page=='questions')renderQ();if(page=='papers')renderP();if(page=='videos')renderV();
  drawMemes();window.scrollTo({top:0});
- $$('.ov').forEach(o=>o.remove());modal(page);first=false}
+ $$('.ov').forEach(o=>o.remove());if(page=='home')modal(page);first=false}
 window.addEventListener('hashchange',route);route();
 }
 </script>
